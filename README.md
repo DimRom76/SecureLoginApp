@@ -1,47 +1,47 @@
 # SecureLoginApp
 
-Веб-приложение на ASP.NET Core MVC для регистрации и входа пользователей. Данные хранятся в PostgreSQL через Entity Framework Core; для аутентификации используются cookie, пароли сохраняются в виде хешей.
+An ASP.NET Core MVC web application for user registration and login. Data is stored in PostgreSQL using Entity Framework Core. Authentication uses cookies, and passwords are stored as hashes.
 
-## Требования
+## Requirements
 
 - .NET SDK 10
 - PostgreSQL
-- Инструмент EF Core CLI (`dotnet-ef`), если нужно применить миграции
+- EF Core CLI (`dotnet-ef`) to apply migrations
 
-## Запуск
+## Getting Started
 
-1. Создайте в PostgreSQL базу данных `SecureLoginDb` и подготовьте пользователя с доступом к ней.
-2. Укажите строку подключения через переменную окружения. Например, в macOS/Linux:
+1. Create a PostgreSQL database named `SecureLoginDb` and configure a user with access to it.
+2. Set the connection string using an environment variable. For example, on macOS/Linux:
 
    ```sh
-   export ConnectionStrings__DefaultConnection='Host=localhost;Port=5432;Database=SecureLoginDb;Username=postgres;Password=ваш-пароль'
+   export ConnectionStrings__DefaultConnection='Host=localhost;Port=5432;Database=SecureLoginDb;Username=postgres;Password=your-password'
    ```
 
-   В PowerShell:
+   In PowerShell:
 
    ```powershell
-   $env:ConnectionStrings__DefaultConnection = 'Host=localhost;Port=5432;Database=SecureLoginDb;Username=postgres;Password=ваш-пароль'
+   $env:ConnectionStrings__DefaultConnection = 'Host=localhost;Port=5432;Database=SecureLoginDb;Username=postgres;Password=your-password'
    ```
 
-3. Восстановите зависимости и примените миграции:
+3. Restore dependencies and apply the database migrations:
 
    ```sh
    dotnet restore
    dotnet ef database update
    ```
 
-   Если команда `dotnet ef` не найдена, установите инструмент:
+   If the `dotnet ef` command is not available, install the tool:
 
    ```sh
    dotnet tool install --global dotnet-ef --version 10.0.0
    ```
 
-4. Запустите приложение:
+4. Run the application:
 
    ```sh
    dotnet run
    ```
 
-   Перейдите по адресу, указанному в выводе команды.
+   Open the URL shown in the command output.
 
-Не добавляйте реальные пароли или другие секреты в репозиторий. Строку подключения задавайте локально через переменную окружения или используйте защищённое хранилище секретов в среде размещения.
+Do not commit real passwords or other secrets to the repository. Set the connection string locally through an environment variable, or use a secure secrets store in your hosting environment.
