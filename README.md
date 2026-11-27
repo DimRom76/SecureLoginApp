@@ -45,3 +45,11 @@ An ASP.NET Core MVC web application for user registration and login. Data is sto
    Open the URL shown in the command output.
 
 Do not commit real passwords or other secrets to the repository. Set the connection string locally through an environment variable, or use a secure secrets store in your hosting environment.
+
+## Security Review
+
+The review found no SQL injection in the inspected data-access paths: queries use Entity Framework Core LINQ rather than raw SQL. Razor's default output encoding is used. It did identify inconsistent password validation between registration and login, logout accessible through a GET request, and user-enumeration risks through registration responses and login timing.
+
+The fixes aligned password validation for registration and login, added a four-character minimum, changed logout to a POST action with anti-forgery validation, made registration responses generic, and added dummy password-hash verification for unknown usernames to reduce timing differences. The four-character minimum is intentionally noted here; use a stronger policy for production.
+
+Copilot assisted by tracing the validation and authentication flows, reviewing database query and output handling, implementing the requested fixes, and running the available build and checks. The review also noted remaining hardening work: explicit anti-forgery validation for login and registration, login rate limiting, and not relying on the incomplete XSS input blacklist as the primary defense; context-appropriate output encoding should remain the protection against XSS. The build reported moderate- and high-severity NuGet advisories for the transitive `System.Security.Cryptography.Pkcs` 9.0.0 dependency; that dependency still needs review or an update.
