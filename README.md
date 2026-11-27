@@ -46,6 +46,3 @@ An ASP.NET Core MVC web application for user registration and login. Data is sto
 
 Do not commit real passwords or other secrets to the repository. Set the connection string locally through an environment variable, or use a secure secrets store in your hosting environment.
 
-## Security Review
-
-Copilot's security review found no SQL injection in the inspected Entity Framework Core queries and confirmed Razor's default output encoding, but identified inconsistent password validation, GET-based logout, account-enumeration and timing risks, and an unreliable XSS input blacklist. Copilot traced the authentication flow, aligned password validation (including a four-character minimum), changed logout to POST with anti-forgery validation, made registration responses generic, added dummy hash checks for unknown users, and ran the available build and checks. Remaining concerns include stronger password requirements, anti-forgery validation on login and registration, login rate limiting, and moderate/high NuGet advisories for the transitive `System.Security.Cryptography.Pkcs` 9.0.0 dependency.
